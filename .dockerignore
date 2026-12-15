@@ -1,0 +1,10 @@
+.git
+.github
+.vs
+bin
+obj
+publish
+docs/azure
+cloudserviceslab.zip
+*.user
+*.suo
