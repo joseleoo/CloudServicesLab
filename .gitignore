@@ -1,0 +1,52 @@
+﻿## .NET build output
+[Bb]in/
+[Oo]bj/
+
+## Visual Studio
+.vs/
+*.user
+*.userosscache
+*.suo
+*.rsuser
+*.userprefs
+*.sln.docstates
+
+## Visual Studio Code
+.vscode/
+
+## Rider / ReSharper
+.idea/
+_ReSharper*/
+*.sln.iml
+*.DotSettings.user
+
+## NuGet
+*.nupkg
+*.snupkg
+[Nn]u[Gg]et.[Pp]ackages.props
+packages/
+
+## Test and coverage output
+TestResults/
+[Tt]est[Rr]esult*/
+coverage/
+*.coverage
+*.coveragexml
+
+## ASP.NET Core generated files
+wwwroot/lib/
+aspnetcore-https.json
+
+## Logs and local data
+*.log
+*.tmp
+*.temp
+
+## Local configuration and secrets
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+
+## OS files
+.DS_Store
+Thumbs.db
