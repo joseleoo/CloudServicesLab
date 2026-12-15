@@ -7,7 +7,7 @@ A minimal ASP.NET Core .NET 9 Web API for practicing deployment to Azure App Ser
 From the repository root:
 
 ```bash
-dotnet run --project src/Api/AzureAppServiceDemo/AzureAppServiceDemo.csproj
+dotnet run --project src/Modules/AzureAppServiceDemo/AzureAppServiceDemo.csproj
 ```
 
 Open the URLs printed by `dotnet run`:
@@ -56,3 +56,4 @@ The workflow at `.github/workflows/azure-app-service.yml` expects:
 After adding both values, push to `main` or run the workflow manually from GitHub Actions.
 
 > Do not commit publish profiles, passwords, or other Azure credentials.
+
