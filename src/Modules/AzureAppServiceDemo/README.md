@@ -1,6 +1,6 @@
 ﻿# Azure App Service demo
 
-A minimal ASP.NET Core .NET 9 Web API for practicing deployment to Azure App Service.
+A minimal ASP.NET Core .NET 10 Web API for practicing deployment to Azure App Service.
 
 ## Run locally
 
@@ -37,7 +37,7 @@ az webapp create \
   --name <globally-unique-app-name> \
   --resource-group rg-cloud-services-lab \
   --plan asp-cloud-services-lab \
-  --runtime "DOTNETCORE:9.0"
+  --runtime "DOTNETCORE:10.0"
 ```
 
 The app URL will be:

@@ -1,6 +1,6 @@
 ﻿# Cloud Services Lab
 
-A single .NET 9 ASP.NET Core Web API project containing hands-on cloud-service labs.
+A single .NET 10 ASP.NET Core Web API project containing hands-on cloud-service labs.
 
 ## Run
 
