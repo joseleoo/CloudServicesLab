@@ -1,7 +1,7 @@
-# AWS App Runner lab
+# AWS ECS Express Mode lab
 
-This lab deploys the same `CloudServicesLab` API to AWS App Runner using a
-Docker image stored in Amazon ECR.
+This lab deploys the same `CloudServicesLab` API using a Docker image stored
+in Amazon ECR and Amazon ECS Express Mode.
 
 ## 0. Configure a billing alert first
 
@@ -13,7 +13,8 @@ Before creating AWS resources:
 4. Add an email notification.
 5. Add alerts at 50%, 80%, and 100%.
 
-App Runner does not have a guaranteed free tier. Delete the service after the
+ECS Express Mode can create Fargate tasks, networking, load balancing, and
+CloudWatch logs. Delete the service and its supporting resources after the
 exercise.
 
 ## 1. Prerequisites
@@ -69,32 +70,36 @@ docker tag cloudserviceslab:latest $image
 docker push $image
 ```
 
-## 4. Create App Runner
+## 4. Create ECS Express Mode service
 
-The first App Runner service is easiest to create from the AWS Console:
+The first ECS Express Mode service is easiest to create from the AWS Console:
 
-1. Open **App Runner**.
-2. Select **Create service**.
-3. Source: **Container registry**.
-4. Provider: **Amazon ECR**.
-5. Select the `cloudserviceslab` image and `latest` tag.
-6. Configure one instance with `0.25 vCPU` and `0.5 GB`.
+1. Open **Amazon ECS** in the `us-east-2` region.
+2. Open **Express Mode** and select **Create**.
+3. Use the private ECR image and the `latest` tag.
+4. Choose `x86_64`.
+5. Create the task execution and infrastructure roles.
+6. Use the `default` cluster or create a lab-specific cluster.
 7. Set the container port to `8080`.
-8. Create the service.
+8. Set the health check path to `/health`.
+9. Leave the container command empty so the Dockerfile entrypoint runs.
+10. Configure `0.25 vCPU`, `0.5 GB`, and one minimum/maximum task.
+11. Keep the default networking for this short exercise.
 
-App Runner will provide an HTTPS URL. Test:
+ECS Express Mode will provide a public endpoint. Test:
 
 ```text
-https://<app-runner-url>/health
+https://<ecs-express-url>/health
 ```
 
 ## 5. Clean up immediately after the exercise
 
-Delete the App Runner service from the console, or with:
+Delete the ECS Express Mode service from the console and verify the related
+ECS/Fargate, load balancer, networking, and CloudWatch resources are removed.
 
 ```powershell
-aws apprunner delete-service `
-  --service-arn <service-arn> `
+aws ecs list-services `
+  --cluster default `
   --region $region
 ```
 

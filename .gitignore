@@ -53,3 +53,6 @@ Thumbs.db
 
 # Local Azure lab notes (contains subscription-specific details)
 docs/azure/
+
+# Local AWS lab notes (contains account-specific details)
+docs/aws/

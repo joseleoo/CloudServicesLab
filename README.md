@@ -42,10 +42,24 @@ application is running locally and after deployment.
 - Created an App Service Plan and Web App.
 - Deployed a published .NET application as a ZIP package.
 - Verified the deployed application through its public HTTPS URL.
+- Worked with the `.NET 10 (LTS)` runtime on Linux.
 
 **Why this decision:** App Service is a managed platform, so the lab can
 focus on deployment, hosting, scaling, and configuration without managing
 virtual machines.
+
+### AWS container hosting
+
+- Built a multi-stage Docker image for the .NET 10 API.
+- Used Amazon ECR as a private container registry.
+- Deployed the container with Amazon ECS Express Mode.
+- Configured `x86_64`, port `8080`, and `/health` as the health check.
+- Practiced ECS task execution and infrastructure IAM roles.
+
+**Why this decision:** App Runner was unavailable for new AWS customers, so
+ECS Express Mode provided a managed container deployment while AWS created
+the supporting ECS infrastructure. The Docker image also keeps the
+application independent from an AWS-specific .NET runtime.
 
 ### Azure subscription and quota awareness
 
@@ -70,10 +84,18 @@ creates a repeatable path that can later be adapted for AWS and GCP.
 ### Cost and security awareness
 
 - Used a free App Service tier when available.
+- Created an AWS zero-spend budget alert before deploying containers.
+- Reviewed the cost implications of ECS/Fargate, ECR, and CloudWatch logs.
+- Practiced deleting cloud resources immediately after a lab.
 - Avoided committing credentials, publish profiles, and access keys.
 - Reviewed the repository and Git history for sensitive data before making it
   public.
 - Learned to delete the resource group after practice to avoid future charges.
+
+**Billing decisions:** use the smallest available compute configuration,
+keep the minimum and maximum task count at `1`, avoid automatic deployments,
+and delete ECS services, load balancers, logs, and ECR images when finished.
+Budgets notify about spending but do not stop resources automatically.
 
 ## Structure
 
